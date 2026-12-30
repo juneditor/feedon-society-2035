@@ -43,7 +43,7 @@ a{color:inherit}button,.btn{font:inherit;font-weight:700;min-height:48px;padding
 <a href="#me" data-n="me">내 2035년</a>
 <a href="#world-c" data-n="world-c">C 선거</a>
 <a href="#world-b" data-n="world-b">B 시장</a>
-<a href="#board" data-n="board">질문 보드</a>
+<a href="#board" data-n="board">의견 보드</a>
 <a href="#live" data-n="live">현장</a>
 </div></nav>
 
@@ -256,7 +256,7 @@ return `<div class="${k==='c'?'wc':'wb'}" style="display:grid;gap:0">
 <div class="sec"><p class="lab">오늘 아침, ${esc(me.from)}에게서 온 메시지</p><div class="msg"><span class="who">${esc(me.from)}</span><p>${esc(me.msg)}</p></div><div class="msg me"><p>네, 준비하겠습니다.</p></div></div>
 <div class="sec"><p class="lab">오늘 당신이 써야 할 문서</p><div class="task"><h2>${esc(me.task)}</h2><p>${esc(me.detail)} 형식은 자유입니다(한글, 워드, 사진 메모 모두 가능). 30분~1시간이면 충분합니다.</p><p style="font-weight:700">문서 끝에 두 가지를 함께 적어 주세요</p><ol class="q"><li>가장 고민한 문장과 그 이유</li><li>이 문서를 쓰면서 피드온에 바라게 된 것</li></ol></div></div>
 <div class="sec"><p class="lab">먼저 세계를 익혀 보세요</p><div class="grid2"><a class="card soft" href="#world-${k}" style="text-decoration:none"><h3>${w.name}</h3><span class="s">영상 장면, 운영 규정, 대표 장면</span></a><a class="card soft" href="#feedon-${k}" style="text-decoration:none"><h3>이 세계의 피드온</h3><span class="s">${w.note}는 어떻게 작동하나</span></a></div></div>
-<div class="sec"><p class="lab">워크숍 전에</p><a class="card soft" href="#board" style="text-decoration:none"><h3>질문 보드</h3><span class="s">같은 세계의 다른 역할에게 묻고 싶은 질문 남기기 →</span></a></div>
+<div class="sec"><p class="lab">워크숍 전에</p><a class="card soft" href="#board" style="text-decoration:none"><h3>의견 보드</h3><span class="s">같은 세계의 다른 역할과 생각을 미리 나누기 →</span></a></div>
 <div class="sec note"><p class="lab">${esc(me.book)}</p><p class="s">이 휴대폰에만 저장됩니다. 다른 기기에서는 보이지 않으니, 문서에 옮겨 적거나 복사해 두세요.</p>
 <label for="n1">영상과 장면을 보고 떠오른 것</label><textarea id="n1" data-k="${key}-1"></textarea>
 <label for="n2">문서 초안 메모</label><textarea id="n2" data-k="${key}-2"></textarea>
@@ -274,13 +274,13 @@ const LIVE=[
 function live(i){if(i==null)return `<p class="lab">1월 17일 현장 화면</p><h1>모두 같은 화면을 봅니다</h1><p class="s" style="margin:12px 0 24px">진행자가 말하는 번호를 눌러 주세요.</p><div class="steps">${LIVE.map((l,j)=>`<a href="#live-${j}"><span class="n">${j}</span><span><b>${l[0]}</b><br><span class="s">${l[1]}</span></span></a>`).join('')}</div>`;
 const l=LIVE[i];return `<p class="lab">현장 ${i} · ${l[1]}</p><h1>${l[0]}</h1><div class="sec">${l[2]}</div><div class="pager">${i>0?`<a class="btn ghost" href="#live-${i-1}">← ${i-1}</a>`:'<span></span>'}${i<LIVE.length-1?`<a class="btn" href="#live-${i+1}">${i+1} →</a>`:`<a class="btn ghost" href="#live">목록</a>`}</div>`}
 
-const BOARD_URL='https://script.google.com/macros/s/AKfycbzIZTkGfngl8bGiiuIue4stvcLSI_biSLerU-jSvkPUHyatSrdLVRoo9K5e1rZV1DGr/exec'; // 구글 앱스 스크립트 웹 앱 URL을 여기에 넣으면 질문 보드가 열립니다
-function boardShell(){if(!me)return `<h1>질문 보드</h1><p class="s" style="margin:12px 0 20px">이름을 입력하면 내 세계의 질문 보드가 열립니다.</p><a class="btn" href="#home">이름 입력하기</a>`;
+const BOARD_URL='https://script.google.com/macros/s/AKfycbzIZTkGfngl8bGiiuIue4stvcLSI_biSLerU-jSvkPUHyatSrdLVRoo9K5e1rZV1DGr/exec'; // 구글 앱스 스크립트 웹 앱 URL을 여기에 넣으면 의견 보드가 열립니다
+function boardShell(){if(!me)return `<h1>의견 보드</h1><p class="s" style="margin:12px 0 20px">이름을 입력하면 내 세계의 의견 보드가 열립니다.</p><a class="btn" href="#home">이름 입력하기</a>`;
 const w=W[me.w];
-return `<div class="${me.w==='c'?'wc':'wb'}" style="display:grid;gap:0"><div class="wh"><span class="tag">T${me.w==='c'?1:2} · ${w.name}</span><h1>질문 보드</h1><p class="s">같은 세계에 사는 분들만 봅니다. 글에는 이름 대신 2035년 역할이 표시됩니다. 다른 세계의 보드는 현장 크로스 토론 때 함께 봅니다.</p></div>
-<div class="sec"><div class="card soft"><p><b>현장에서 다른 역할에게 묻고 싶은 질문</b>을 하나 남겨 주세요.</p><p class="s">예: 기자님, 판정을 기다리는 중인 음성은 기사에 어떻게 쓰실 건가요?</p><p class="s">의견이나 문서 초안은 당일 발표 때 나눠 주세요. 남긴 글은 연구 자료로 쓰입니다.</p></div></div>
-<div class="sec compose" id="cmp"><label for="bq" style="font-weight:700">질문하기 · ${esc(me.role)}</label><textarea id="bq" maxlength="500" aria-describedby="berr"></textarea><p class="err" id="berr" aria-live="polite"></p><button type="button" id="bsend">질문 남기기</button></div>
-<div class="sec"><div class="row" style="justify-content:space-between"><p class="lab">올라온 질문</p><button type="button" class="ghost rbtn" id="bref">새로 고침</button></div><div id="posts" style="display:grid;gap:12px"><p class="s">불러오는 중…</p></div></div></div>`}
+return `<div class="${me.w==='c'?'wc':'wb'}" style="display:grid;gap:0"><div class="wh"><span class="tag">T${me.w==='c'?1:2} · ${w.name}</span><h1>의견 보드</h1><p class="s">같은 세계에 사는 분들만 봅니다. 글에는 이름 대신 2035년 역할이 표시됩니다. 다른 세계의 보드는 현장 크로스 토론 때 함께 봅니다.</p></div>
+<div class="sec"><div class="card soft"><p>영상과 장면을 보고 든 생각, 문서를 쓰며 고민한 점, 다른 역할에게 묻고 싶은 것을 <b>자유롭게 남겨 주세요.</b> 다른 분의 글에는 답글을 달 수 있습니다.</p><p class="s">예: 판정을 기다리는 6시간 동안 플랫폼이 확산을 늦췄어야 하지 않을까? 기자 입장에서는 그것도 검열로 보일 것 같다.</p><p class="s">남긴 글은 이곳에 보관되고, 연구 자료로 쓰입니다.</p></div></div>
+<div class="sec compose" id="cmp"><label for="bq" style="font-weight:700">의견 남기기 · ${esc(me.role)}</label><textarea id="bq" maxlength="500" aria-describedby="berr"></textarea><p class="err" id="berr" aria-live="polite"></p><button type="button" id="bsend">남기기</button></div>
+<div class="sec"><div class="row" style="justify-content:space-between"><p class="lab">올라온 의견</p><button type="button" class="ghost rbtn" id="bref">새로 고침</button></div><div id="posts" style="display:grid;gap:12px"><p class="s">불러오는 중…</p></div></div></div>`}
 const ago=ts=>{const d=new Date(ts);return isNaN(d)?'':`${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 function postEl(p,isReply){const el=document.createElement('div');el.className='post';
 const who=document.createElement('span');who.className='who';who.textContent=p.role;const wn=document.createElement('span');wn.className='when';wn.textContent=ago(p.time);who.appendChild(wn);
@@ -292,13 +292,13 @@ c.querySelector('button').onclick=()=>send(c.querySelector('textarea'),c.querySe
 el.append(rs,rb)}
 return el}
 async function loadPosts(){const box=$('#posts');if(!box)return;
-if(!BOARD_URL){box.innerHTML='<p class="s">질문 보드는 1월 12일에 열립니다.</p>';return}
+if(!BOARD_URL){box.innerHTML='<p class="s">의견 보드는 1월 12일에 열립니다.</p>';return}
 try{const r=await fetch(BOARD_URL+'?world='+me.w);const d=await r.json();const list=d.posts||[];
 const top=list.filter(p=>!p.replyTo);top.forEach(p=>p.replies=list.filter(r=>r.replyTo===p.id));
-box.innerHTML='';if(!top.length){box.innerHTML='<p class="s">아직 질문이 없습니다. 첫 질문을 남겨 주세요.</p>';return}
+box.innerHTML='';if(!top.length){box.innerHTML='<p class="s">아직 남긴 글이 없습니다. 첫 의견을 남겨 주세요.</p>';return}
 top.reverse().forEach(p=>box.appendChild(postEl(p)))}catch(e){box.innerHTML='<p class="s">보드를 불러오지 못했습니다. 잠시 뒤 새로 고침을 눌러 주세요.</p>'}}
 async function send(ta,err,replyTo){const v=ta.value.trim();if(!v){err.textContent='내용을 입력해 주세요.';return}
-if(!BOARD_URL){err.textContent='질문 보드는 1월 12일에 열립니다.';return}
+if(!BOARD_URL){err.textContent='의견 보드는 1월 12일에 열립니다.';return}
 err.textContent='보내는 중…';
 try{const r=await fetch(BOARD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({code:me.code,world:me.w,text:v,replyTo:replyTo||''})});const d=await r.json();
 if(!d.ok)throw 0;ta.value='';err.textContent='';loadPosts()}catch(e){err.textContent='보내지 못했습니다. 다시 시도해 주세요.'}}
