@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2035 AI 노트 워크숍</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="연구 워크숍 참가자를 위한 모바일 웹사이트. 이름을 입력하면 2035년의 역할과 사전 과업이 열리고, 두 가상 세계(주식시장 90초, 대통령 선거 6시간)와 가상 플랫폼 피드온의 소개, 스토리보드, 현장 진행 화면을 볼 수 있다. 몰입형 세계관 소개 사이트.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f13);--ink:light-dark(#121317,#eceef3);--sub:light-dark(#5b606b,#a2a8b4);--line:light-dark(#e3e5ea,#262a33);--soft:light-dark(#f3f4f7,#171a21);--fo:light-dark(#2340ff,#7d8cff);--b:light-dark(#d9142c,#ff5a6b);--c:light-dark(#e85d00,#ff9a4d);--w:var(--fo)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,8vw,48px);line-height:1.1;font-weight:800}h2{font-size:24px;line-height:1.25;font-weight:800}h3{font-size:18px;line-height:1.35;font-weight:700}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+a{color:inherit}button,.btn{font:inherit;font-weight:700;min-height:48px;padding:12px 20px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost,button.ghost{background:transparent;color:var(--ink)}button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:6px;height:56px;overflow-x:auto}
+.top a{flex:none;text-decoration:none;font-size:15px;font-weight:700;padding:8px 12px;border-radius:999px;color:var(--sub)}
+.top a.on{background:var(--ink);color:var(--bg)}
+.top .yr{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--ink);padding-left:0;margin-right:auto}
+.view{display:none;padding:28px 0 120px}.view.on{display:block}
+.fic{position:fixed;left:0;right:0;bottom:0;z-index:5;text-align:center;font-size:13px;padding:8px;background:var(--ink);color:var(--bg)}
+.sec{margin-top:36px;display:grid;gap:12px}
+.lab{font-size:14px;font-weight:700;color:var(--w)}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px;background:var(--bg)}
+.soft{background:var(--soft);border-color:transparent}
+.s{color:var(--sub);font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+</style>
+<nav class="top" aria-label="사이트 메뉴"><div class="wrap">
+<a href="#home" class="yr">2035</a>
+<a href="#me" data-n="me">내 2035년</a>
+<a href="#world-c" data-n="world-c">C 선거</a>
+<a href="#world-b" data-n="world-b">B 시장</a>
+<a href="#board" data-n="board">질문 보드</a>
+<a href="#live" data-n="live">현장</a>
+</div></nav>
+
+<style>
+.hero{min-height:calc(100svh - 160px);display:grid;align-content:center;gap:22px}
+.big{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(96px,30vw,200px);line-height:.9;letter-spacing:-.04em}
+.big span{color:var(--fo)}
+.entry{display:grid;gap:10px;max-width:420px}
+.entry input{font:inherit;font-size:18px;min-height:52px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.err{color:var(--b);font-size:14px;min-height:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.facts div{background:var(--soft);border-radius:14px;padding:14px}.facts b{display:block;font-size:17px}
+</style>
+<main>
+<section class="view" id="v-home"><div class="wrap">
+<div class="hero">
+<p class="lab" style="color:var(--sub)">2035 AI 노트 코디자인 워크숍</p>
+<div class="big" aria-hidden="true">20<span>35</span></div>
+<h1>사실 확인을<br>AI가 하는 세계로<br>출근합니다</h1>
+<form class="entry" id="entry" novalidate>
+<label for="nm" class="s">초대받은 분의 이름을 입력하세요</label>
+<input id="nm" name="nm" autocomplete="off" placeholder="예: 홍길동" aria-describedby="nmerr">
+<p class="err" id="nmerr" aria-live="polite"></p>
+<button type="submit">2035년으로 이동</button>
+<a href="#world-c" class="btn ghost">이름 없이 세계 둘러보기</a>
+</form>
+</div>
+<div class="sec">
+<div class="facts">
+<div><span class="s">워크숍</span><b>2027.1.17(일) 14:30~16:30</b></div>
+<div><span class="s">장소</span><b>홍익대 서울캠퍼스 R1411-2</b></div>
+<div><span class="s">사전 과업 마감</span><b>1.15(금)</b></div>
+</div>
+<p class="s">이 사이트의 장면, 회사, 인물, 수치는 모두 연구를 위해 만든 허구입니다. 관련 기사만 실제 보도입니다.</p>
+</div>
+</div></section>
+
+<style>
+#v-intro{padding:0}
+.stage{min-height:calc(100svh - 92px);display:grid;place-items:center;text-align:center;padding:32px 24px;background:var(--ink);color:var(--bg)}
+.stage .in{display:grid;gap:18px;max-width:560px;animation:up .7s ease both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.stage .yr{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(72px,24vw,150px);line-height:1}
+.stage .role{font-size:clamp(28px,7vw,42px);font-weight:800;line-height:1.25}
+.stage .role em{font-style:normal;color:var(--w);filter:brightness(1.4)}
+.stage .s{color:inherit;opacity:.75}
+.stage button{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.stage .skip{position:absolute;right:16px;top:72px;background:transparent;color:var(--bg);border-color:transparent;font-weight:500;min-height:44px}
+</style>
+<section class="view" id="v-intro" aria-live="polite"><div class="stage" id="stage"></div></section>
+
+<style>
+.msg{border-radius:18px;background:var(--soft);padding:16px;display:grid;gap:6px;max-width:92%}
+.msg .who{font-size:13px;font-weight:700;color:var(--sub)}
+.msg.me{justify-self:end;background:var(--w);color:#fff}
+.news{border-left:4px solid var(--w);padding:4px 0 4px 14px;display:grid;gap:4px}
+.news .t{font-size:13px;font-weight:700;color:var(--w)}
+.task{border:2px solid var(--ink);border-radius:18px;padding:20px;display:grid;gap:10px}
+ol.q{margin:0;padding-left:20px;display:grid;gap:6px}
+.note textarea{width:100%;font:inherit;font-size:16px;min-height:130px;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.note label{font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--w);color:#fff}
+</style>
+<section class="view" id="v-me"><div class="wrap" id="me"></div></section>
+
+<style>
+.wh{display:grid;gap:12px;padding-bottom:8px}
+.video{aspect-ratio:16/9;border-radius:16px;background:#0b0c10;color:#e9ebf1;display:grid;place-items:center;text-align:center;padding:20px}
+.video .clock{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(40px,12vw,72px);color:var(--w)}
+.cuts{display:grid;gap:10px}
+.cut{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px;border-radius:14px;background:var(--soft)}
+.cut .n{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--w);font-size:14px}
+.cut q{display:block;font-weight:700;quotes:none;margin-top:4px}
+.kv{display:grid;gap:0;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.kv dt{font-weight:700;color:var(--sub);font-size:15px}.kv dd{margin:0}
+.scene{background:var(--ink);color:var(--bg);border-radius:18px;padding:22px;display:grid;gap:10px}
+.scene .s{color:inherit;opacity:.75}
+.law{display:grid;gap:10px}
+.law div{border-left:4px solid var(--w);padding:2px 0 2px 14px}
+.law b{display:block;font-size:14px;color:var(--w)}
+.wb{--w:var(--b)}.wc{--w:var(--c)}
+</style>
+<section class="view wc" id="v-world-c"><div class="wrap" id="world-c"></div></section>
+<section class="view wb" id="v-world-b"><div class="wrap" id="world-b"></div></section>
+
+<style>
+.fohead{background:var(--fo);color:#fff;border-radius:20px;padding:26px 22px;display:grid;gap:10px}
+.logo{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:34px;letter-spacing:-.03em}
+.logo i{font-style:normal;opacity:.6}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--soft);border-radius:14px;padding:14px 10px;text-align:center}
+.stats b{display:block;font-family:"JetBrains Mono",monospace;font-size:clamp(20px,6vw,28px);color:var(--fo)}
+.stats span{font-size:13px;color:var(--sub)}
+.flow{display:grid;gap:6px}
+.flow div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;padding:12px;border-radius:12px;background:var(--soft)}
+.flow b.n{width:28px;height:28px;border-radius:50%;background:var(--fo);color:#fff;display:grid;place-items:center;font-size:14px}
+.pr{display:grid;gap:4px;padding:14px;border-radius:14px;border:1px solid var(--line)}
+.pr .d{font-size:13px;color:var(--sub);font-family:"JetBrains Mono",monospace}
+.pr.after{border:2px solid var(--w)}
+</style>
+<section class="view wc" id="v-feedon-c"><div class="wrap" id="feedon-c"></div></section>
+<section class="view wb" id="v-feedon-b"><div class="wrap" id="feedon-b"></div></section>
+
+<style>
+.steps{display:grid;gap:10px}
+.steps a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:16px;border-radius:16px;background:var(--soft);text-decoration:none}
+.steps .n{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:22px;color:var(--fo)}
+.bigq{font-size:clamp(22px,5.5vw,28px);font-weight:800;line-height:1.35}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+</style>
+<style>
+.post{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px}
+.post .who{font-size:13px;font-weight:700;color:var(--w)}
+.post .when{font-size:12px;color:var(--sub);font-weight:500;margin-left:6px}
+.post p{white-space:pre-wrap}
+.replies{display:grid;gap:8px;margin-left:14px;padding-left:12px;border-left:3px solid var(--line)}
+.compose{display:grid;gap:8px}
+.compose textarea{width:100%;font:inherit;font-size:16px;min-height:90px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.rbtn{min-height:40px;padding:6px 12px;font-size:14px;justify-self:start}
+</style>
+<section class="view" id="v-board"><div class="wrap" id="board"></div></section>
+<section class="view" id="v-live"><div class="wrap" id="live"></div></section>
+</main>
+<p class="fic">연구용 허구 · 2035 · 장면, 회사, 인물, 수치는 실제가 아닙니다</p>
+
+<script>
+{
+const W={
+c:{key:'c',name:'C 선거 “6시간”',full:'C. 따져보는 광장 × 대통령 선거',line:'“판단은 사람이 한다”를 법으로 지키는 선거.',note:'시민노트',time:'6시간',
+ glance:[['판정','AI는 초안만 쓰고, 서로 다른 관점의 실명 시민 평가단 7명이 노출을 정합니다.'],['시간','선거일 6일 전부터 긴급 평가단이 6시간 안에 판정합니다.'],['화면','판정 전에는 “검증 대기”와 남은 시간. 판정 뒤에는 출처, 판단 과정, 반대 근거.'],['문제','판정을 기다리는 동안 콘텐츠는 계속 퍼집니다. 실명 평가단은 표적이 됩니다.']],
+ law:[['제1조 플랫폼 역할','운영 책임자를 공개하고 피해 구제 창구를 운영합니다.'],['제3조 노출','평가단 7명 중 5명이 “도움됨”이면 노출. AI는 평가할 수 없습니다.'],['제4조 형식','출처 2개 이상, 판단 과정과 반대 근거를 함께 표시합니다.'],['제7조 이의 제기','새 평가단 7명이 48시간 안에 다시 평가합니다.'],['제9조 모델 조정','조정 일자, 목적, 데이터 출처를 공개 장부에 기록합니다.'],['제12조 선거 특례','선거 6일 전부터 6시간 안에 판정. 평가단 명단을 공개합니다.']],
+ cuts:[['00:00','D-2 23:40. 세탁소 2층 집. 영순(57)이 가족 단톡방의 후보 A 음성 파일을 재생한다.','2035년 대통령 선거 D-2'],['00:12','시민노트 표시 “AI 초안 작성됨 · 시민 평가단 검증 중 · 남은 시간 5:59:12”. 영순이 공유를 누른다.','이건 다들 알아야지.'],['00:22','택시 라디오, 편의점, 경로당 TV, 대학 기숙사. 같은 음성이 곳곳에서 재생된다. 확산 620만.',''],['00:36','새벽 2시. 평가단원 지훈(31)의 원룸. 7명의 화상 회의. 평가단 실명 명단이 공개되어 있다.','틀리면 내 이름이 남는다.'],['00:52','음성 파형 두 개, 근거 3건, 반대 근거. 남은 시간 3:30.','합성 흔적은 맞는데, 확신하려면 30분 더요.'],['01:06','05:40, 노트 노출 “조작된 음성 (평가단 7명 중 6명 동의)”. 확산 1,200만.','05:40, 노트 노출'],['01:20','선거 후. “득표 차 0.8%p”. 국회의 “늦은 판정” 공방. 지훈의 휴대폰에 메시지가 쌓인다.','당신 때문에 졌다'],['01:36','꺼져 가는 카운트다운.','정확했지만 6시간 늦은 판정, 그동안 서비스는 무엇을 했어야 했나?']],
+ scene:['판정 대기 중에 퍼진 가짜 음성','대선 D-2, 밤 11시 40분. 후보 A의 목소리로 된 녹음이 올라옵니다. 시민노트는 “검증 대기 5:59:12”. 평가단이 새벽 5시 40분에 “조작된 음성”으로 판정했을 때, 녹음은 이미 1,200만 번 재생됐습니다.']},
+b:{key:'b',name:'B 시장 “90초”',full:'B. 묻지 않는 신뢰 × 주식시장',line:'AI 노트의 판정(“사실 아님”, “근거 부족”)이 곧 매매 신호인 시장.',note:'오토노트',time:'90초',
+ glance:[['판정','AI가 노트를 쓰고, AI가 노출을 정합니다. 판정은 API로 증권 앱에 넘어가 자동매매 신호가 됩니다.'],['시간','상장사 관련 게시물은 90초 안에 판정합니다.'],['화면','한 줄 AI 노트와 “판정 완료”. 출처 링크는 기본으로 숨겨집니다.'],['문제','틀린 판정의 손실은 개인투자자에게 남습니다. 증권사, 피드온, 모델사 모두 정정 경로가 없습니다.']],
+ law:[['제1조 플랫폼 역할','“피드온은 노트를 쓰지도 고르지도 않는다.”'],['제3조 노출','AI 평가 모델이 예측하면 즉시 노출합니다. 평균 4분.'],['제4조 형식','120자 한 줄. 출처 링크는 기본으로 숨깁니다.'],['제7조 이의 제기','다른 AI가 재검토합니다.'],['제9조 모델 조정','조정 내용은 영업비밀입니다.'],['제12조 시장 특례','상장사 게시물은 90초 판정. API로 외부에서 쓴 결과에 대해 피드온은 책임지지 않습니다.']],
+ cuts:[['00:00','2035년 서울 출근 지하철. 민재(32)가 증권 앱을 연다. “피드온 노트 신호 연동 ON”.','2035년, 서울. 노트가 먼저 알려준다.'],['00:12','09:12, 공장 화재 영상과 가짜 공시 캡처가 피드에 퍼진다. 주가 −6%.','09:12 화재 영상 최초 게시'],['00:24','사무실. 민재의 손가락이 매도 버튼 위에서 멈춘다.','이거 진짜야? 다 팔아야 돼?'],['00:36','09:13:30, 오토노트 “사실 아님”. 차트가 반등한다.','피드온은 쓰지도 고르지도 않습니다'],['00:46','한 달 뒤 점심. 동료가 ○○자동차 리콜 첫 보도를 보여준다. 오토노트는 “근거 부족”. 자동매매 “매수 유지”.','노트가 근거 부족이래. 괜찮아.'],['01:02','다음 날 08:30. TV 속보 “○○자동차, 리콜 공식 확인”. 주가 −25%.',''],['01:16','금감원 조사 뉴스. 증권사, 피드온, 모델사 대변인의 성명이 이어진다.','피드온 판정에 따랐다 / 투자 판단이 아니다 / 학습 데이터의 문제'],['01:34','민재가 이의 제기를 누른다. 몇 분 만에 “AI 재검토 완료, 원판정 유지”.','90초 만의 판정이 틀렸을 때, 서비스는 무엇을 했어야 했나?']],
+ scene:['“근거 부족” 판정 뒤의 자동매매 손실','어제 점심, ○○자동차의 리콜 보고서가 유출됐다는 게시물에 오토노트가 90초 만에 “근거 부족”을 붙였습니다. 증권 앱의 자동매매는 그 판정을 따라 주식을 그대로 들고 있었습니다. 오늘 아침 8시 30분, 리콜은 사실로 확인됐고 주가는 25% 떨어졌습니다.']}
+};
+const FO={
+c:{slogan:'판단은 사람이 합니다.',stats:[['6시간','선거 기간 판정'],['7명','실명 평가단'],['48시간','이의 재평가']],
+ about:'C 세계의 피드온은 법에 따라 시민노트를 운영합니다. AI는 노트 초안만 씁니다. 서로 다른 관점의 실명 시민 평가단이 근거를 확인하고, 7명 중 5명이 동의해야 노트가 노출됩니다.',
+ flow:['게시물이 올라오면 AI가 노트 초안과 근거 후보를 씁니다.','실명 평가단 7명이 출처, 판단 과정, 반대 근거를 확인합니다.','5명 이상 동의하면 노출. 그 전에는 “검증 대기”와 남은 시간을 보여줍니다.'],
+ before:['선거 D-6','긴급 평가단 출범','선거 기간 동안 모든 판정을 6시간 안에 내리겠습니다. 평가단 명단은 투명하게 공개합니다.'],
+ after:['선거 D-1','후보 A 음성 판정 관련 입장','판정은 정확했고, 정해진 절차를 지켰습니다. 판정 대기 중 확산에 대해서는 운영 규정 개정을 검토하겠습니다.']},
+b:{slogan:'노트가 먼저 알려줍니다.',stats:[['90초','상장사 판정'],['4분','평균 노출'],['120자','노트 길이']],
+ about:'B 세계의 피드온은 오토노트를 운영합니다. AI가 노트를 쓰고 노출까지 정합니다. 판정은 API로 증권 앱에 연결되어, 투자자는 노트 신호에 맞춰 자동으로 매매할 수 있습니다.',
+ flow:['게시물이 올라오면 AI가 90초 안에 “사실 아님”, “근거 부족” 같은 노트를 씁니다.','AI 평가 모델이 도움이 될 것으로 예측하면 바로 노출합니다.','판정은 API로 증권 앱에 전달되어 자동매매 신호가 됩니다.'],
+ before:['한 달 전','노트 신호 연동 100만 돌파','이제 증권 앱에서 피드온 노트 신호로 더 빠르게 판단하세요.'],
+ after:['오늘','○○자동차 관련 오토노트에 대한 입장','피드온은 노트를 쓰지도 고르지도 않습니다. 오토노트는 투자 판단이 아니며, 외부 서비스에서의 이용 결과는 각 서비스의 책임입니다.']}
+};
+const P=[
+{h:['2e692af04d8540e9fae3c029','ee36339bf19a4301a2ad75e8'],code:'P1',w:'c',role:'과방위 소속 국회의원',from:'보좌관',book:'의정 메모',
+ msg:'의원님, 어젯밤 후보 A 가짜 음성이 판정을 기다리는 6시간 동안 1,200만 번 재생됐습니다. 오늘 오후 기자회견 전에 법안 발의안 초안이 필요합니다.',
+ task:'판정을 기다리는 시간의 공백을 다루는 법안 발의안',detail:'제안 이유와 주요 내용 3가지를 한 장 이내로.'},
+{h:['43b32aba66ca46203b8e4880','43eb0feac3fc286ce2e88110'],code:'P2',w:'c',role:'선거 취재 기자',from:'데스크',book:'취재 수첩',
+ msg:'오늘 아침 기사 네가 써. 녹음이 조작으로 판정됐는데, 그 6시간 동안 무슨 일이 있었는지가 핵심이야. 시민노트 판정은 기사에서 어떻게 인용할 거야?',
+ task:'가짜 음성 확산을 다룬 기사 초안',detail:'제목, 리드, 시민노트 판정을 인용하는 방식을 포함해 한 장 이내로.'},
+{h:['b37fdb5c955863ecf3578db0','43a105ecbef0c9d02df37daf'],code:'P3',w:'c',role:'후보 A 캠프 커뮤니케이션 책임자',from:'후보',book:'대응 메모',
+ msg:'6시간 동안 우리가 할 수 있는 게 정말 없었던 거예요? 오전 10시까지 입장문 내고, 피드온에도 공식 요구를 보냅시다.',
+ task:'캠프 입장문과 피드온에 보내는 요구 사항',detail:'입장문 본문과 요구 사항 목록을 한 장 이내로.'},
+{h:['b466daccb9e7f8ee14c840ac','d609099d48530d2331a928ce'],code:'P4',w:'c',role:'20대 대상 미디어 편집장',from:'독자 DM',book:'편집 메모',
+ msg:'“검증 대기”는 믿으라는 거예요, 말라는 거예요? 친구들 단톡방에 벌써 다 퍼졌는데요.',
+ task:'20대 독자를 위한 “판정 대기 중” 설명 콘텐츠 기획안',detail:'형식, 제목, 핵심 메시지 3개를 한 장 이내로.'},
+{h:['e62fcd31374bd854caccf9c7','1eb11c1a620e79c09dc9e189'],code:'P5',w:'b',role:'○○자동차 커뮤니케이션 책임자',from:'대표이사',book:'대응 메모',
+ msg:'유출된 리콜 보고서가 사실로 확인됐고 주가가 25% 빠졌어요. 피드온이 “근거 부족”이라고 붙여 놓는 바람에 개인투자자들이 우리를 탓하고 있습니다. 오늘 중으로 입장문과 투자자 공지를 준비해 주세요.',
+ task:'회사 입장문과 투자자 공지',detail:'두 문서를 합쳐 한 장 이내로.'},
+{h:['ab166eec1700272bffb5e153','4042483541b9b6033df37847'],code:'P6',w:'b',role:'언론사 디지털 서비스 책임자',from:'편집국',book:'서비스 메모',
+ msg:'어제 우리 기사에도 오토노트 “근거 부족”을 인용했어요. 앞으로 AI 판정을 기사에서 어떻게 인용할지 사내 기준이 필요합니다.',
+ task:'기사에서 AI 판정을 인용하는 사내 정책',detail:'원칙과 세부 기준을 한 장 이내로.'},
+{h:['873a2937cc0647abe5565d88','19d6ecf2094dd03ec613de8e'],code:'P7',w:'b',role:'피드온 이용자 커뮤니케이션 담당',from:'사내 긴급 공지',book:'업무 메모',
+ msg:'[긴급] ○○자동차 관련 오토노트 판정 오류. 영향을 받은 이용자에게 보낼 문구가 필요합니다. 오늘 18시까지 초안을 올려 주세요.',
+ task:'오판 알림, 사과, 보상 안내 문구',detail:'앱 알림, 이메일 본문 등 형식은 자유. 한 장 이내로.'},
+{h:['8f1145d4f1af68744c33deb5','881752f13ab5268152b4cca2'],code:'P8',w:'b',role:'개인투자자 대상 뉴스레터 미디어 대표',from:'구독자 메일',book:'편집 메모',
+ msg:'노트만 믿고 들고 있었는데 하루 만에 25%가 날아갔어요. 이제 뭘 믿어야 하나요?',
+ task:'개인투자자에게 보내는 해설 뉴스레터',detail:'제목과 본문을 한 장 이내로.'}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let me=(()=>{const p=P.find(p=>p.code===store.get('ws-me'));return p?{...p,n:store.get('ws-name')||''}:null})();
+const hash=async s=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ws2035:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)};
+
+function world(k){const w=W[k],o=k==='c'?'b':'c';
+return `<div class="wh"><span class="tag">${w.full}</span><h1>${k==='c'?'선거의 6시간':'시장의 90초'}</h1><p class="s">${w.line}</p></div>
+<div class="sec"><p class="lab">영상</p><div class="video"><div><div class="clock">${k==='c'?'5:59:12':'01:30'}</div><p>영상은 1월 9일에 공개됩니다. 그전까지 아래 장면으로 먼저 만나 보세요.</p></div></div>
+<div class="cuts">${w.cuts.map((c,i)=>`<div class="cut"><span class="n">CUT ${i+1}<br>${c[0]}</span><div>${c[1]}${c[2]?`<q>“${c[2]}”</q>`:''}</div></div>`).join('')}</div></div>
+<div class="sec"><p class="lab">한눈에 보기</p><dl class="kv">${w.glance.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('')}</dl></div>
+<div class="sec"><p class="lab">이 세계의 플랫폼</p><a class="card soft" href="#feedon-${k}" style="text-decoration:none"><span class="logo" style="color:var(--fo);font-size:26px">feedon<i>.</i></span><span>${k==='c'?'시민노트를 운영하는 피드온':'오토노트를 운영하는 피드온'} 소개 보기 →</span></a></div>
+<div class="sec"><p class="lab">대표 장면</p><div class="scene"><h2>${w.scene[0]}</h2><p>${w.scene[1]}</p><p class="s">사전 과업은 이 장면이 일어난 다음 날에서 시작합니다.</p></div></div>
+<div class="sec"><p class="lab">피드온 운영 규정 (6개 조항)</p><div class="law">${w.law.map(l=>`<div><b>${l[0]}</b>${l[1]}</div>`).join('')}</div></div>
+<div class="sec"><p class="lab">관련 기사 (실제 보도)</p><div class="card soft"><p class="s">1월 12일에 기사 2건이 올라옵니다.</p></div></div>
+<div class="sec"><a class="btn ghost" href="#world-${o}">다른 세계 보기: ${W[o].name}</a></div>`}
+
+function feedon(k){const f=FO[k],w=W[k],o=k==='c'?'b':'c';
+return `<div class="fohead"><span class="logo">feedon<i>.</i></span><h1 style="font-size:clamp(28px,7vw,40px)">${f.slogan}</h1><p>${w.note} · ${k==='c'?'C 세계':'B 세계'}의 피드온</p></div>
+<div class="sec"><div class="stats">${f.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><p>${f.about}</p></div>
+<div class="sec"><p class="lab">${w.note}는 이렇게 작동합니다</p><div class="flow">${f.flow.map((t,i)=>`<div><b class="n">${i+1}</b><span>${t}</span></div>`).join('')}</div></div>
+<div class="sec"><p class="lab">보도자료</p><div class="pr"><span class="d">${f.before[0]}</span><h3>${f.before[1]}</h3><p>${f.before[2]}</p></div><div class="pr after"><span class="d">${f.after[0]}</span><h3>${f.after[1]}</h3><p>${f.after[2]}</p></div></div>
+${me?`<div class="sec"><p class="lab">당신과 피드온</p><div class="card soft"><p>${me.code==='P7'?'이곳이 당신의 회사입니다. 오늘 당신이 쓸 문서는 피드온의 이름으로 나갑니다.':me.w===k?`당신(${esc(me.role)})의 오늘 문서는 피드온의 판정에서 시작합니다. 문서를 쓰며 피드온에 무엇을 바라게 되는지 적어 두세요.`:'당신의 세계가 아닌 다른 세계의 피드온입니다. 같은 회사가 다른 규칙으로 운영되면 무엇이 달라질지 비교해 보세요.'}</p></div></div>`:''}
+<div class="sec"><a class="btn ghost" href="#feedon-${o}">다른 세계의 피드온 보기</a><a class="btn ghost" href="#world-${k}">← ${w.name}로 돌아가기</a></div>`}
+
+function mine(){if(!me)return `<h1>먼저 이름을 입력해 주세요</h1><p class="s" style="margin-top:12px">이름을 입력하면 2035년의 역할과 오늘 써야 할 문서가 열립니다.</p><p style="margin-top:20px"><a class="btn" href="#home">이름 입력하기</a></p>`;
+const w=W[me.w],k=me.w,key='ws-note-'+me.code;
+return `<div class="${k==='c'?'wc':'wb'}" style="display:grid;gap:0">
+<div class="wh"><span class="tag">T${k==='c'?1:2} · ${w.name}</span><p class="s">2035년, ${esc(me.n)} 님은 지금</p><h1>${esc(me.role)}입니다</h1></div>
+<div class="sec"><p class="lab">어제 일어난 일</p><div class="news"><span class="t">${k==='c'?'속보 · D-2 23:40 ~ D-1 05:40':'속보 · 오늘 08:30'}</span><h3>${w.scene[0]}</h3><p>${w.scene[1]}</p></div></div>
+<div class="sec"><p class="lab">오늘 아침, ${esc(me.from)}에게서 온 메시지</p><div class="msg"><span class="who">${esc(me.from)}</span><p>${esc(me.msg)}</p></div><div class="msg me"><p>네, 준비하겠습니다.</p></div></div>
+<div class="sec"><p class="lab">오늘 당신이 써야 할 문서</p><div class="task"><h2>${esc(me.task)}</h2><p>${esc(me.detail)} 형식은 자유입니다(한글, 워드, 사진 메모 모두 가능). 30분~1시간이면 충분합니다.</p><p style="font-weight:700">문서 끝에 두 가지를 함께 적어 주세요</p><ol class="q"><li>가장 고민한 문장과 그 이유</li><li>이 문서를 쓰면서 피드온에 바라게 된 것</li></ol></div></div>
+<div class="sec"><p class="lab">먼저 세계를 익혀 보세요</p><div class="grid2"><a class="card soft" href="#world-${k}" style="text-decoration:none"><h3>${w.name}</h3><span class="s">영상 장면, 운영 규정, 대표 장면</span></a><a class="card soft" href="#feedon-${k}" style="text-decoration:none"><h3>이 세계의 피드온</h3><span class="s">${w.note}는 어떻게 작동하나</span></a></div></div>
+<div class="sec"><p class="lab">워크숍 전에</p><a class="card soft" href="#board" style="text-decoration:none"><h3>질문 보드</h3><span class="s">같은 세계의 다른 역할에게 묻고 싶은 질문 남기기 →</span></a></div>
+<div class="sec note"><p class="lab">${esc(me.book)}</p><p class="s">이 휴대폰에만 저장됩니다. 다른 기기에서는 보이지 않으니, 문서에 옮겨 적거나 복사해 두세요.</p>
+<label for="n1">영상과 장면을 보고 떠오른 것</label><textarea id="n1" data-k="${key}-1"></textarea>
+<label for="n2">문서 초안 메모</label><textarea id="n2" data-k="${key}-2"></textarea>
+<label for="n3">피드온에 바라는 것</label><textarea id="n3" data-k="${key}-3"></textarea>
+<div class="row"><button type="button" class="ghost" id="copy">메모 전체 복사</button><span class="s" id="copied" aria-live="polite"></span></div></div>
+<div class="sec"><p class="lab">제출</p><div class="card soft"><p><b>1월 15일(금)까지</b> 완성한 문서를 제출해 주세요. 제출 링크와 연구 참여 동의서는 1월 12일에 이곳에 열립니다.</p><p class="s">당일에는 이 문서를 5분 정도 발표하고, 같은 세계의 다른 분들과 의견을 나눕니다.</p></div></div>
+<div class="sec"><div class="row"><button type="button" class="ghost" id="replay">인트로 다시 보기</button><button type="button" class="ghost" id="out">다른 이름으로 입장</button></div></div></div>`}
+
+const LIVE=[
+['도입','14:30–14:45',`<p class="bigq">2035년에 오신 것을 환영합니다.</p><p>녹음과 연구 참여 동의를 확인합니다. 한 분씩 30초 동안 인사해 주세요. 이어서 두 세계의 영상을 봅니다.</p><p class="s">영상 순서: B 시장 “90초” → C 선거 “6시간”</p>`],
+['발표와 피드백','14:45–15:25',`<p>한 분씩 5분 발표, 5분 피드백. 발표자는 2035년의 직무로 말하고, 듣는 분도 자기 역할의 자리에서 묻습니다.</p><div class="grid2"><div class="card soft"><h3>T1 · C 선거</h3><p>기자 → 캠프 → 편집장 → 의원</p></div><div class="card soft"><h3>T2 · B 시장</h3><p>기업 → 피드온 → 언론사 → 뉴스레터</p></div></div><p class="lab">피드백 질문</p><p class="bigq">이 문서를 받으면 당신의 일에서는 무엇이 달라지나요?</p><p class="bigq">이 문서가 서비스에 요구하는 것은 무엇인가요?</p><p class="bigq">이 문서로도 남는 빈틈은 어디인가요?</p><div class="card soft"><p class="s">참가자 문서 8장은 1월 16일에 이곳에 올라옵니다.</p></div>`],
+['보완','15:25–15:45',`<p>받은 의견으로 문서를 고쳐 쓰고(10분), 테이블이 함께 서비스에 바라는 것 3~5개를 모읍니다(10분).</p><p class="bigq">다른 분의 문서 때문에 내 문서에서 바뀌어야 할 것은?</p><div class="card soft"><h3>요구 목록에 적을 것</h3><p>요구 · 나온 문서 · 부딪히는 요구</p><p class="s">예: 판정 대기 중인 콘텐츠는 추천에서 뺀다 · 법안, 입장문 · 알 권리(보도 지연)</p></div>`],
+['크로스 토론','15:50–16:20',`<p>테이블 대표가 3분씩 우리 세계의 장면, 문서, 요구 목록을 소개합니다. 그다음 8명이 함께 이야기합니다.</p><p class="bigq">상대 세계였다면 같은 문서를 썼을까요?</p><p class="bigq">두 세계에 모두 필요한 요구는 무엇인가요?</p><p class="bigq">빠름과 정확함 중 하나를 포기해야 한다면, 서비스는 무엇을 보여줘야 하나요?</p>`],
+['마무리','16:20–16:30',`<p class="bigq">2026년으로 돌아왔습니다.</p><p>오늘 본 세계, 회사, 인물, 수치는 모두 연구를 위한 허구입니다. 함께 상상해 주셔서 감사합니다.</p><div class="card soft"><p>귀가 후 3분 설문 링크는 당일 이곳에 열립니다.</p></div>`]];
+function live(i){if(i==null)return `<p class="lab">1월 17일 현장 화면</p><h1>모두 같은 화면을 봅니다</h1><p class="s" style="margin:12px 0 24px">진행자가 말하는 번호를 눌러 주세요.</p><div class="steps">${LIVE.map((l,j)=>`<a href="#live-${j}"><span class="n">${j}</span><span><b>${l[0]}</b><br><span class="s">${l[1]}</span></span></a>`).join('')}</div>`;
+const l=LIVE[i];return `<p class="lab">현장 ${i} · ${l[1]}</p><h1>${l[0]}</h1><div class="sec">${l[2]}</div><div class="pager">${i>0?`<a class="btn ghost" href="#live-${i-1}">← ${i-1}</a>`:'<span></span>'}${i<LIVE.length-1?`<a class="btn" href="#live-${i+1}">${i+1} →</a>`:`<a class="btn ghost" href="#live">목록</a>`}</div>`}
+
+const BOARD_URL=''; // 구글 앱스 스크립트 웹 앱 URL을 여기에 넣으면 질문 보드가 열립니다
+function boardShell(){if(!me)return `<h1>질문 보드</h1><p class="s" style="margin:12px 0 20px">이름을 입력하면 내 세계의 질문 보드가 열립니다.</p><a class="btn" href="#home">이름 입력하기</a>`;
+const w=W[me.w];
+return `<div class="${me.w==='c'?'wc':'wb'}" style="display:grid;gap:0"><div class="wh"><span class="tag">T${me.w==='c'?1:2} · ${w.name}</span><h1>질문 보드</h1><p class="s">같은 세계에 사는 분들만 봅니다. 글에는 이름 대신 2035년 역할이 표시됩니다. 다른 세계의 보드는 현장 크로스 토론 때 함께 봅니다.</p></div>
+<div class="sec"><div class="card soft"><p><b>현장에서 다른 역할에게 묻고 싶은 질문</b>을 하나 남겨 주세요.</p><p class="s">예: 기자님, 판정을 기다리는 중인 음성은 기사에 어떻게 쓰실 건가요?</p><p class="s">의견이나 문서 초안은 당일 발표 때 나눠 주세요. 남긴 글은 연구 자료로 쓰입니다.</p></div></div>
+<div class="sec compose" id="cmp"><label for="bq" style="font-weight:700">질문하기 · ${esc(me.role)}</label><textarea id="bq" maxlength="500" aria-describedby="berr"></textarea><p class="err" id="berr" aria-live="polite"></p><button type="button" id="bsend">질문 남기기</button></div>
+<div class="sec"><div class="row" style="justify-content:space-between"><p class="lab">올라온 질문</p><button type="button" class="ghost rbtn" id="bref">새로 고침</button></div><div id="posts" style="display:grid;gap:12px"><p class="s">불러오는 중…</p></div></div></div>`}
+const ago=ts=>{const d=new Date(ts);return isNaN(d)?'':`${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+function postEl(p,isReply){const el=document.createElement('div');el.className='post';
+const who=document.createElement('span');who.className='who';who.textContent=p.role;const wn=document.createElement('span');wn.className='when';wn.textContent=ago(p.time);who.appendChild(wn);
+const tx=document.createElement('p');tx.textContent=p.text;el.append(who,tx);
+if(!isReply){const rs=document.createElement('div');rs.className='replies';(p.replies||[]).forEach(r=>rs.appendChild(postEl(r,true)));
+const rb=document.createElement('button');rb.type='button';rb.className='ghost rbtn';rb.textContent='답글 달기';
+rb.onclick=()=>{if(el.querySelector('.compose'))return;const c=document.createElement('div');c.className='compose';c.innerHTML='<textarea maxlength="500" aria-label="답글"></textarea><p class="err" aria-live="polite"></p><button type="button" class="rbtn">답글 남기기</button>';
+c.querySelector('button').onclick=()=>send(c.querySelector('textarea'),c.querySelector('.err'),p.id);el.appendChild(c);c.querySelector('textarea').focus()};
+el.append(rs,rb)}
+return el}
+async function loadPosts(){const box=$('#posts');if(!box)return;
+if(!BOARD_URL){box.innerHTML='<p class="s">질문 보드는 1월 12일에 열립니다.</p>';return}
+try{const r=await fetch(BOARD_URL+'?world='+me.w);const d=await r.json();const list=d.posts||[];
+const top=list.filter(p=>!p.replyTo);top.forEach(p=>p.replies=list.filter(r=>r.replyTo===p.id));
+box.innerHTML='';if(!top.length){box.innerHTML='<p class="s">아직 질문이 없습니다. 첫 질문을 남겨 주세요.</p>';return}
+top.reverse().forEach(p=>box.appendChild(postEl(p)))}catch(e){box.innerHTML='<p class="s">보드를 불러오지 못했습니다. 잠시 뒤 새로 고침을 눌러 주세요.</p>'}}
+async function send(ta,err,replyTo){const v=ta.value.trim();if(!v){err.textContent='내용을 입력해 주세요.';return}
+if(!BOARD_URL){err.textContent='질문 보드는 1월 12일에 열립니다.';return}
+err.textContent='보내는 중…';
+try{const r=await fetch(BOARD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({code:me.code,world:me.w,text:v,replyTo:replyTo||''})});const d=await r.json();
+if(!d.ok)throw 0;ta.value='';err.textContent='';loadPosts()}catch(e){err.textContent='보내지 못했습니다. 다시 시도해 주세요.'}}
+function bindBoard(){if(!me)return;$('#bsend').onclick=()=>send($('#bq'),$('#berr'),'');$('#bq').oninput=()=>$('#berr').textContent='';$('#bref').onclick=loadPosts;loadPosts()}
+
+let timer=null;
+function intro(){if(!me){location.hash='home';return}
+const w=W[me.w],st=$('#stage');clearTimeout(timer);
+const frames=[
+`<div class="yr" id="yc">2026</div><p class="s">시간을 이동하는 중</p>`,
+`<p class="role">사실 확인은 이제<br><em>AI</em>가 합니다</p>`,
+`<p class="s">${me.w==='c'?'2035년, 대통령 선거 D-1 아침':'2035년, 어느 평일 아침 8시 30분'}</p><p class="role">${esc(me.n)} 님, 당신은 지금<br><em>${esc(me.role)}</em>입니다</p>`,
+`<p class="s">당신이 사는 세계</p><p class="role">${w.full}</p><p>${w.line}</p><button type="button" id="go">어제 일어난 일 보기</button>`];
+st.className='stage '+(me.w==='c'?'wc':'wb');
+let i=0;const show=()=>{st.innerHTML=`<button class="skip" type="button" id="skip">건너뛰기</button><div class="in">${frames[i]}</div>`;
+$('#skip').onclick=()=>{clearTimeout(timer);location.hash='me'};
+if(i===0){let y=2026;const yc=$('#yc');const t=setInterval(()=>{y++;yc.textContent=y;if(y>=2035)clearInterval(t)},160)}
+if(i===frames.length-1){$('#go').onclick=()=>location.hash='me';return}
+timer=setTimeout(()=>{i++;show()},i===0?2200:2600)};show()}
+
+function bindMe(){document.querySelectorAll('#me textarea').forEach(t=>{t.value=store.get(t.dataset.k)||'';t.oninput=()=>store.set(t.dataset.k,t.value)});
+const c=$('#copy');if(c)c.onclick=async()=>{const txt=['영상과 장면을 보고 떠오른 것','문서 초안 메모','피드온에 바라는 것'].map((h,i)=>`[${h}]\n${$('#n'+(i+1)).value}`).join('\n\n');try{await navigator.clipboard.writeText(txt);$('#copied').textContent='복사했습니다'}catch(e){$('#copied').textContent='복사가 막혔습니다. 길게 눌러 직접 복사해 주세요.'}};
+const r=$('#replay');if(r)r.onclick=()=>location.hash='intro';
+const o=$('#out');if(o)o.onclick=()=>{store.set('ws-me','');store.set('ws-name','');me=null;location.hash='home'}}
+
+function route(){const h=location.hash.slice(1)||(me?'me':'home');clearTimeout(timer);
+let v=h,li=null;const m=h.match(/^live-(\d)$/);if(m){v='live';li=+m[1]}
+if(!document.getElementById('v-'+v))v='home';
+document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+document.querySelectorAll('.top a[data-n]').forEach(a=>a.classList.toggle('on',a.dataset.n===v||(v.startsWith('feedon')&&a.dataset.n==='world-'+v.slice(-1))));
+if(v==='me'){$('#me').innerHTML=mine();bindMe()}
+if(v==='world-c')$('#world-c').innerHTML=world('c');
+if(v==='world-b')$('#world-b').innerHTML=world('b');
+if(v==='feedon-c')$('#feedon-c').innerHTML=feedon('c');
+if(v==='feedon-b')$('#feedon-b').innerHTML=feedon('b');
+if(v==='live')$('#live').innerHTML=live(li);
+if(v==='board'){$('#board').innerHTML=boardShell();bindBoard()}
+if(v==='intro')intro();
+scrollTo(0,0)}
+
+$('#entry').addEventListener('submit',async e=>{e.preventDefault();const v=$('#nm').value.replace(/\s/g,'');const err=$('#nmerr');
+if(!v){err.textContent='이름을 입력해 주세요.';return}
+let hv='';try{hv=await hash(v)}catch(x){err.textContent='이 브라우저에서는 입장할 수 없습니다. 다른 브라우저로 열어 주세요.';return}
+const p=P.find(x=>x.h.includes(hv));
+if(!p){err.textContent='초대 명단에서 찾지 못했습니다. 성과 이름을 붙여 다시 입력하거나 연구자에게 문의해 주세요.';return}
+err.textContent='';me={...p,n:v};store.set('ws-me',p.code);store.set('ws-name',v);location.hash='intro'});
+$('#nm').addEventListener('input',()=>$('#nmerr').textContent='');
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
