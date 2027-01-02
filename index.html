@@ -40,7 +40,7 @@ a{color:inherit}button,.btn{font:inherit;font-weight:700;min-height:48px;padding
 </style>
 <nav class="top" aria-label="사이트 메뉴"><div class="wrap">
 <a href="#home" class="yr">2035</a>
-<a href="#me" data-n="me">내 2035년</a>
+<a href="#me" data-n="me">내 과업</a>
 <a href="#world-c" data-n="world-c">C 선거</a>
 <a href="#world-b" data-n="world-b">B 시장</a>
 <a href="#board" data-n="board">의견 보드</a>
@@ -112,6 +112,10 @@ ol.q{margin:0;padding-left:20px;display:grid;gap:6px}
 
 <style>
 .wh{display:grid;gap:12px;padding-bottom:8px}
+.stp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:22px}
+.stp a{display:flex;align-items:center;gap:6px;justify-content:center;text-decoration:none;font-size:13px;font-weight:700;padding:10px 4px;border-radius:12px;background:var(--soft);color:var(--sub)}
+.stp a b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--line);color:var(--ink)}
+.stp a.on{background:var(--ink);color:var(--bg)}.stp a.on b{background:var(--w);color:#fff}
 .video{aspect-ratio:16/9;border-radius:16px;background:#0b0c10;color:#e9ebf1;display:grid;place-items:center;text-align:center;padding:20px}
 .video .clock{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(40px,12vw,72px);color:var(--w)}
 .cuts{display:grid;gap:10px}
@@ -200,28 +204,28 @@ b:{slogan:'노트가 먼저 알려줍니다.',stats:[['90초','상장사 판정'
 const P=[
 {h:['2e692af04d8540e9fae3c029','ee36339bf19a4301a2ad75e8'],code:'P1',w:'c',role:'과방위 소속 국회의원',from:'보좌관',book:'의정 메모',
  msg:'의원님, 어젯밤 후보 A 가짜 음성이 판정을 기다리는 6시간 동안 1,200만 번 재생됐습니다. 오늘 오후 기자회견 전에 법안 발의안 초안이 필요합니다.',
- task:'판정을 기다리는 시간의 공백을 다루는 법안 발의안',detail:'제안 이유와 주요 내용 3가지를 한 장 이내로.'},
+ task:'발의하고 싶은 법안의 초안',detail:'법안 이름과 핵심 내용 3줄',ph:'예) 법안 이름: ○○법 일부개정안\n1. 판정을 기다리는 동안에는…\n2.\n3.'},
 {h:['43b32aba66ca46203b8e4880','43eb0feac3fc286ce2e88110'],code:'P2',w:'c',role:'선거 취재 기자',from:'데스크',book:'취재 수첩',
  msg:'오늘 아침 기사 네가 써. 녹음이 조작으로 판정됐는데, 그 6시간 동안 무슨 일이 있었는지가 핵심이야. 시민노트 판정은 기사에서 어떻게 인용할 거야?',
- task:'가짜 음성 확산을 다룬 기사 초안',detail:'제목, 리드, 시민노트 판정을 인용하는 방식을 포함해 한 장 이내로.'},
+ task:'오늘 아침 기사의 초안',detail:'기사 제목과 첫 문단',ph:'예) 제목: …\n첫 문단: …'},
 {h:['b37fdb5c955863ecf3578db0','43a105ecbef0c9d02df37daf'],code:'P3',w:'c',role:'후보 A 캠프 커뮤니케이션 책임자',from:'후보',book:'대응 메모',
  msg:'6시간 동안 우리가 할 수 있는 게 정말 없었던 거예요? 오전 10시까지 입장문 내고, 피드온에도 공식 요구를 보냅시다.',
- task:'캠프 입장문과 피드온에 보내는 요구 사항',detail:'입장문 본문과 요구 사항 목록을 한 장 이내로.'},
+ task:'캠프 입장문과 피드온 요구의 초안',detail:'입장문 첫 문장과 피드온에 요구할 것 1~2개',ph:'예) 입장문: …\n피드온에 요구: …'},
 {h:['b466daccb9e7f8ee14c840ac','d609099d48530d2331a928ce'],code:'P4',w:'c',role:'20대 대상 미디어 편집장',from:'독자 DM',book:'편집 메모',
  msg:'“검증 대기”는 믿으라는 거예요, 말라는 거예요? 친구들 단톡방에 벌써 다 퍼졌는데요.',
- task:'20대 독자를 위한 “판정 대기 중” 설명 콘텐츠 기획안',detail:'형식, 제목, 핵심 메시지 3개를 한 장 이내로.'},
+ task:'20대 독자용 설명 콘텐츠의 초안',detail:'콘텐츠 제목과 전하고 싶은 메시지 3줄',ph:'예) 제목: …\n1.\n2.\n3.'},
 {h:['e62fcd31374bd854caccf9c7','1eb11c1a620e79c09dc9e189'],code:'P5',w:'b',role:'○○자동차 커뮤니케이션 책임자',from:'대표이사',book:'대응 메모',
  msg:'유출된 리콜 보고서가 사실로 확인됐고 주가가 25% 빠졌어요. 피드온이 “근거 부족”이라고 붙여 놓는 바람에 개인투자자들이 우리를 탓하고 있습니다. 오늘 중으로 입장문과 투자자 공지를 준비해 주세요.',
- task:'회사 입장문과 투자자 공지',detail:'두 문서를 합쳐 한 장 이내로.'},
+ task:'회사 입장문과 투자자 공지의 초안',detail:'입장문 첫 문장과 투자자에게 꼭 할 말 한 줄',ph:'예) 입장문: …\n투자자에게: …'},
 {h:['ab166eec1700272bffb5e153','4042483541b9b6033df37847'],code:'P6',w:'b',role:'언론사 디지털 서비스 책임자',from:'편집국',book:'서비스 메모',
  msg:'어제 우리 기사에도 오토노트 “근거 부족”을 인용했어요. 앞으로 AI 판정을 기사에서 어떻게 인용할지 사내 기준이 필요합니다.',
- task:'기사에서 AI 판정을 인용하는 사내 정책',detail:'원칙과 세부 기준을 한 장 이내로.'},
+ task:'AI 판정 인용 사내 기준의 초안',detail:'AI 판정을 기사에 인용할 때의 원칙 3줄',ph:'예) 1.\n2.\n3.'},
 {h:['873a2937cc0647abe5565d88','19d6ecf2094dd03ec613de8e'],code:'P7',w:'b',role:'피드온 이용자 커뮤니케이션 담당',from:'사내 긴급 공지',book:'업무 메모',
  msg:'[긴급] ○○자동차 관련 오토노트 판정 오류. 영향을 받은 이용자에게 보낼 문구가 필요합니다. 오늘 18시까지 초안을 올려 주세요.',
- task:'오판 알림, 사과, 보상 안내 문구',detail:'앱 알림, 이메일 본문 등 형식은 자유. 한 장 이내로.'},
+ task:'피해 이용자에게 보낼 알림의 초안',detail:'알림 첫 문장과 사과·보상 안내의 핵심',ph:'예) 알림: …\n사과·보상: …'},
 {h:['8f1145d4f1af68744c33deb5','881752f13ab5268152b4cca2'],code:'P8',w:'b',role:'개인투자자 대상 뉴스레터 미디어 대표',from:'구독자 메일',book:'편집 메모',
  msg:'노트만 믿고 들고 있었는데 하루 만에 25%가 날아갔어요. 이제 뭘 믿어야 하나요?',
- task:'개인투자자에게 보내는 해설 뉴스레터',detail:'제목과 본문을 한 장 이내로.'}
+ task:'구독자 해설 뉴스레터의 초안',detail:'뉴스레터 제목과 첫 문단',ph:'예) 제목: …\n첫 문단: …'}
 ];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -229,8 +233,8 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 let me=(()=>{const p=P.find(p=>p.code===store.get('ws-me'));return p?{...p,n:store.get('ws-name')||''}:null})();
 const hash=async s=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ws2035:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)};
 
-function world(k){const w=W[k],o=k==='c'?'b':'c';
-return `<div class="wh"><span class="tag">${w.full}</span><h1>${k==='c'?'선거의 6시간':'시장의 90초'}</h1><p class="s">${w.line}</p></div>
+function world(k){const w=W[k],o=k==='c'?'b':'c',own=me&&me.w===k;
+return `${own?steps(1):''}<div class="wh"><span class="tag">${w.full}</span><h1>${k==='c'?'선거의 6시간':'시장의 90초'}</h1><p class="s">${w.line}</p></div>
 <div class="sec"><p class="lab">영상</p><div class="video"><div><div class="clock">${k==='c'?'5:59:12':'01:30'}</div><p>영상은 1월 9일에 공개됩니다. 그전까지 아래 장면으로 먼저 만나 보세요.</p></div></div>
 <div class="cuts">${w.cuts.map((c,i)=>`<div class="cut"><span class="n">CUT ${i+1}<br>${c[0]}</span><div>${c[1]}${c[2]?`<q>“${c[2]}”</q>`:''}</div></div>`).join('')}</div></div>
 <div class="sec"><p class="lab">한눈에 보기</p><dl class="kv">${w.glance.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('')}</dl></div>
@@ -238,7 +242,7 @@ return `<div class="wh"><span class="tag">${w.full}</span><h1>${k==='c'?'선거�
 <div class="sec"><p class="lab">대표 장면</p><div class="scene"><h2>${w.scene[0]}</h2><p>${w.scene[1]}</p><p class="s">사전 과업은 이 장면이 일어난 다음 날에서 시작합니다.</p></div></div>
 <div class="sec"><p class="lab">피드온 운영 규정 (6개 조항)</p><div class="law">${w.law.map(l=>`<div><b>${l[0]}</b>${l[1]}</div>`).join('')}</div></div>
 <div class="sec"><p class="lab">관련 기사 (실제 보도)</p><div class="card soft"><p class="s">1월 12일에 기사 2건이 올라옵니다.</p></div></div>
-<div class="sec"><a class="btn ghost" href="#world-${o}">다른 세계 보기: ${W[o].name}</a></div>`}
+${own?`<div class="sec"><div class="scene" style="text-align:center"><p class="s">세계를 다 둘러봤다면</p><h2>이제 ${esc(me.role)}로서<br>오늘의 일을 시작하세요</h2><a class="btn" href="#me" style="background:var(--bg);color:var(--ink);border-color:var(--bg)">오늘의 과업 보기 →</a></div></div>`:''}<div class="sec"><a class="btn ghost" href="#world-${o}">다른 세계 보기: ${W[o].name}</a></div>`}
 
 function feedon(k){const f=FO[k],w=W[k],o=k==='c'?'b':'c';
 return `<div class="fohead"><span class="logo">feedon<i>.</i></span><h1 style="font-size:clamp(28px,7vw,40px)">${f.slogan}</h1><p>${w.note} · ${k==='c'?'C 세계':'B 세계'}의 피드온</p></div>
@@ -249,22 +253,19 @@ ${me?`<div class="sec"><p class="lab">당신과 피드온</p><div class="card so
 <div class="sec"><a class="btn ghost" href="#feedon-${o}">다른 세계의 피드온 보기</a><a class="btn ghost" href="#world-${k}">← ${w.name}로 돌아가기</a></div>`}
 
 function mine(){if(!me)return `<h1>먼저 이름을 입력해 주세요</h1><p class="s" style="margin-top:12px">이름을 입력하면 2035년의 역할과 오늘 써야 할 문서가 열립니다.</p><p style="margin-top:20px"><a class="btn" href="#home">이름 입력하기</a></p>`;
-const w=W[me.w],k=me.w,key='ws-note-'+me.code;
-return `<div class="${k==='c'?'wc':'wb'}" style="display:grid;gap:0">
+const w=W[me.w],k=me.w;
+return `<div class="${k==='c'?'wc':'wb'}" style="display:grid;gap:0">${steps(2)}
 <div class="wh"><span class="tag">T${k==='c'?1:2} · ${w.name}</span><p class="s">2035년, ${esc(me.n)} 님은 지금</p><h1>${esc(me.role)}입니다</h1></div>
 <div class="sec"><p class="lab">어제 일어난 일</p><div class="news"><span class="t">${k==='c'?'속보 · D-2 23:40 ~ D-1 05:40':'속보 · 오늘 08:30'}</span><h3>${w.scene[0]}</h3><p>${w.scene[1]}</p></div></div>
 <div class="sec"><p class="lab">오늘 아침, ${esc(me.from)}에게서 온 메시지</p><div class="msg"><span class="who">${esc(me.from)}</span><p>${esc(me.msg)}</p></div><div class="msg me"><p>네, 준비하겠습니다.</p></div></div>
-<div class="sec"><p class="lab">오늘 당신이 써야 할 문서</p><div class="task"><h2>${esc(me.task)}</h2><p>${esc(me.detail)} 형식은 자유입니다(한글, 워드, 사진 메모 모두 가능). 30분~1시간이면 충분합니다.</p><p style="font-weight:700">문서 끝에 두 가지를 함께 적어 주세요</p><ol class="q"><li>가장 고민한 문장과 그 이유</li><li>이 문서를 쓰면서 피드온에 바라게 된 것</li></ol></div></div>
-<div class="sec"><p class="lab">먼저 세계를 익혀 보세요</p><div class="grid2"><a class="card soft" href="#world-${k}" style="text-decoration:none"><h3>${w.name}</h3><span class="s">영상 장면, 운영 규정, 대표 장면</span></a><a class="card soft" href="#feedon-${k}" style="text-decoration:none"><h3>이 세계의 피드온</h3><span class="s">${w.note}는 어떻게 작동하나</span></a></div></div>
-<div class="sec"><p class="lab">워크숍 전에</p><a class="card soft" href="#board" style="text-decoration:none"><h3>의견 보드</h3><span class="s">같은 세계의 다른 역할과 생각을 미리 나누기 →</span></a></div>
-<div class="sec note"><p class="lab">${esc(me.book)}</p><p class="s">이 휴대폰에만 저장됩니다. 다른 기기에서는 보이지 않으니, 문서에 옮겨 적거나 복사해 두세요.</p>
-<label for="n1">영상과 장면을 보고 떠오른 것</label><textarea id="n1" data-k="${key}-1"></textarea>
-<label for="n2">문서 초안 메모</label><textarea id="n2" data-k="${key}-2"></textarea>
-<label for="n3">피드온에 바라는 것</label><textarea id="n3" data-k="${key}-3"></textarea>
-<div class="row"><button type="button" class="ghost" id="copy">메모 전체 복사</button><span class="s" id="copied" aria-live="polite"></span></div></div>
-<div class="sec"><p class="lab">제출</p><div class="card soft"><p><b>1월 15일(금)까지</b> 완성한 문서를 제출해 주세요. 제출 링크와 연구 참여 동의서는 1월 12일에 이곳에 열립니다.</p><p class="s">당일에는 이 문서를 5분 정도 발표하고, 같은 세계의 다른 분들과 의견을 나눕니다.</p></div></div>
+<div class="sec"><p class="lab">오늘 당신이 쓸 것</p><div class="task"><h2>${esc(me.task)}</h2><p><b>${esc(me.detail)}</b>만 적어 주세요. 완성하지 않아도 됩니다. 10~15분, 떠오르는 대로면 충분합니다.</p><p class="s">당일에는 이 초안에서 시작해, 같은 세계의 다른 분들과 함께 2035년의 실제 문서로 완성합니다.</p></div></div>
+<div class="sec note"><label for="draft">내 초안</label><textarea id="draft" data-k="ws-draft-${me.code}" style="min-height:220px" placeholder="${esc(me.ph)}" aria-describedby="dmsg"></textarea>
+<div class="row"><button type="button" id="dsend">제출하기</button><span class="s" id="dmsg" aria-live="polite">쓰는 내용은 이 휴대폰에 자동 저장됩니다. 1월 15일(금)까지 제출해 주세요.</span></div></div>
+<div class="sec"><p class="lab">워크숍 전에</p><div class="grid2"><a class="card soft" href="#board" style="text-decoration:none"><h3>의견 보드</h3><span class="s">같은 세계의 다른 역할과 생각을 미리 나누기 →</span></a><a class="card soft" href="#world-${k}" style="text-decoration:none"><h3>세계 다시 보기</h3><span class="s">${w.name} · 영상, 장면, 피드온</span></a></div></div>
 <div class="sec"><div class="row"><button type="button" class="ghost" id="replay">인트로 다시 보기</button><button type="button" class="ghost" id="out">다른 이름으로 입장</button></div></div></div>`}
 
+function steps(i){const s=[['세계 경험','#world-'+me.w],['오늘의 과업','#me'],['의견 보드','#board']];
+return `<nav class="stp" aria-label="진행 단계">${s.map((x,j)=>`<a href="${x[1]}" class="${j+1===i?'on':''}" ${j+1===i?'aria-current="step"':''}><b>${j+1}</b>${x[0]}</a>`).join('')}</nav>`}
 const LIVE=[
 ['도입','14:30–14:45',`<p class="bigq">2035년에 오신 것을 환영합니다.</p><p>녹음과 연구 참여 동의를 확인합니다. 한 분씩 30초 동안 인사해 주세요. 이어서 두 세계의 영상을 봅니다.</p><p class="s">영상 순서: B 시장 “90초” → C 선거 “6시간”</p>`],
 ['발표와 피드백','14:45–15:25',`<p>한 분씩 5분 발표, 5분 피드백. 발표자는 2035년의 직무로 말하고, 듣는 분도 자기 역할의 자리에서 묻습니다.</p><div class="grid2"><div class="card soft"><h3>T1 · C 선거</h3><p>기자 → 캠프 → 편집장 → 의원</p></div><div class="card soft"><h3>T2 · B 시장</h3><p>기업 → 피드온 → 언론사 → 뉴스레터</p></div></div><p class="lab">피드백 질문</p><p class="bigq">이 문서를 받으면 당신의 일에서는 무엇이 달라지나요?</p><p class="bigq">이 문서가 서비스에 요구하는 것은 무엇인가요?</p><p class="bigq">이 문서로도 남는 빈틈은 어디인가요?</p><div class="card soft"><p class="s">참가자 문서 8장은 1월 16일에 이곳에 올라옵니다.</p></div>`],
@@ -277,7 +278,7 @@ const l=LIVE[i];return `<p class="lab">현장 ${i} · ${l[1]}</p><h1>${l[0]}</h1
 const BOARD_URL='https://script.google.com/macros/s/AKfycbzIZTkGfngl8bGiiuIue4stvcLSI_biSLerU-jSvkPUHyatSrdLVRoo9K5e1rZV1DGr/exec'; // 구글 앱스 스크립트 웹 앱 URL을 여기에 넣으면 의견 보드가 열립니다
 function boardShell(){if(!me)return `<h1>의견 보드</h1><p class="s" style="margin:12px 0 20px">이름을 입력하면 내 세계의 의견 보드가 열립니다.</p><a class="btn" href="#home">이름 입력하기</a>`;
 const w=W[me.w];
-return `<div class="${me.w==='c'?'wc':'wb'}" style="display:grid;gap:0"><div class="wh"><span class="tag">T${me.w==='c'?1:2} · ${w.name}</span><h1>의견 보드</h1><p class="s">같은 세계에 사는 분들만 봅니다. 글에는 이름 대신 2035년 역할이 표시됩니다. 다른 세계의 보드는 현장 크로스 토론 때 함께 봅니다.</p></div>
+return `<div class="${me.w==='c'?'wc':'wb'}" style="display:grid;gap:0">${steps(3)}<div class="wh"><span class="tag">T${me.w==='c'?1:2} · ${w.name}</span><h1>의견 보드</h1><p class="s">같은 세계에 사는 분들만 봅니다. 글에는 이름 대신 2035년 역할이 표시됩니다. 다른 세계의 보드는 현장 크로스 토론 때 함께 봅니다.</p></div>
 <div class="sec"><div class="card soft"><p>영상과 장면을 보고 든 생각, 문서를 쓰며 고민한 점, 다른 역할에게 묻고 싶은 것을 <b>자유롭게 남겨 주세요.</b> 다른 분의 글에는 답글을 달 수 있습니다.</p><p class="s">예: 판정을 기다리는 6시간 동안 플랫폼이 확산을 늦췄어야 하지 않을까? 기자 입장에서는 그것도 검열로 보일 것 같다.</p><p class="s">남긴 글은 이곳에 보관되고, 연구 자료로 쓰입니다.</p></div></div>
 <div class="sec compose" id="cmp"><label for="bq" style="font-weight:700">의견 남기기 · ${esc(me.role)}</label><textarea id="bq" maxlength="500" aria-describedby="berr"></textarea><p class="err" id="berr" aria-live="polite"></p><button type="button" id="bsend">남기기</button></div>
 <div class="sec"><div class="row" style="justify-content:space-between"><p class="lab">올라온 의견</p><button type="button" class="ghost rbtn" id="bref">새로 고침</button></div><div id="posts" style="display:grid;gap:12px"><p class="s">불러오는 중…</p></div></div></div>`}
@@ -311,16 +312,21 @@ const frames=[
 `<div class="yr" id="yc">2026</div><p class="s">시간을 이동하는 중</p>`,
 `<p class="role">사실 확인은 이제<br><em>AI</em>가 합니다</p>`,
 `<p class="s">${me.w==='c'?'2035년, 대통령 선거 D-1 아침':'2035년, 어느 평일 아침 8시 30분'}</p><p class="role">${esc(me.n)} 님, 당신은 지금<br><em>${esc(me.role)}</em>입니다</p>`,
-`<p class="s">당신이 사는 세계</p><p class="role">${w.full}</p><p>${w.line}</p><button type="button" id="go">어제 일어난 일 보기</button>`];
+`<p class="s">당신이 사는 세계</p><p class="role">${w.full}</p><p>${w.line}</p><button type="button" id="go">이 세계 둘러보기</button>`];
 st.className='stage '+(me.w==='c'?'wc':'wb');
 let i=0;const show=()=>{st.innerHTML=`<button class="skip" type="button" id="skip">건너뛰기</button><div class="in">${frames[i]}</div>`;
-$('#skip').onclick=()=>{clearTimeout(timer);location.hash='me'};
+$('#skip').onclick=()=>{clearTimeout(timer);location.hash='world-'+me.w};
 if(i===0){let y=2026;const yc=$('#yc');const t=setInterval(()=>{y++;yc.textContent=y;if(y>=2035)clearInterval(t)},160)}
-if(i===frames.length-1){$('#go').onclick=()=>location.hash='me';return}
+if(i===frames.length-1){$('#go').onclick=()=>location.hash='world-'+me.w;return}
 timer=setTimeout(()=>{i++;show()},i===0?2200:2600)};show()}
 
-function bindMe(){document.querySelectorAll('#me textarea').forEach(t=>{t.value=store.get(t.dataset.k)||'';t.oninput=()=>store.set(t.dataset.k,t.value)});
-const c=$('#copy');if(c)c.onclick=async()=>{const txt=['영상과 장면을 보고 떠오른 것','문서 초안 메모','피드온에 바라는 것'].map((h,i)=>`[${h}]\n${$('#n'+(i+1)).value}`).join('\n\n');try{await navigator.clipboard.writeText(txt);$('#copied').textContent='복사했습니다'}catch(e){$('#copied').textContent='복사가 막혔습니다. 길게 눌러 직접 복사해 주세요.'}};
+function bindMe(){const d=$('#draft');
+if(d){const k=d.dataset.k;d.value=store.get(k)||'';d.oninput=()=>store.set(k,d.value);
+if(!d.value&&BOARD_URL)fetch(BOARD_URL+'?type=draft&code='+me.code).then(r=>r.json()).then(x=>{if(x.ok&&x.text&&!d.value){d.value=x.text;store.set(k,x.text);$('#dmsg').textContent='제출한 초안을 불러왔습니다.'}}).catch(()=>{});
+$('#dsend').onclick=async()=>{const v=d.value.trim(),m=$('#dmsg');if(!v){m.textContent='초안을 먼저 적어 주세요.';return}
+if(!BOARD_URL){m.textContent='제출은 1월 12일에 열립니다. 작성한 내용은 이 휴대폰에 저장돼 있습니다.';return}
+m.textContent='제출하는 중…';
+try{const r=await fetch(BOARD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'draft',code:me.code,world:me.w,text:v})});const x=await r.json();if(!x.ok)throw 0;m.textContent='제출했습니다. 마감 전까지 고쳐서 다시 제출해도 됩니다.'}catch(e){m.textContent='제출하지 못했습니다. 작성한 내용은 이 휴대폰에 저장돼 있으니 잠시 뒤 다시 눌러 주세요.'}}}
 const r=$('#replay');if(r)r.onclick=()=>location.hash='intro';
 const o=$('#out');if(o)o.onclick=()=>{store.set('ws-me','');store.set('ws-name','');me=null;location.hash='home'}}
 
