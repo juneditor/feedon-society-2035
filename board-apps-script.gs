@@ -65,7 +65,10 @@ function doGet(e) {
   const posts = rows
     .filter(r => r[2] === world && r[7] !== true)
     .map(r => ({ id: String(r[0]), time: r[1], role: r[4], replyTo: String(r[5] || ''), text: String(r[6]) }));
-  return json_({ ok: true, posts });
+  const drafts = drafts_().getDataRange().getValues().slice(1)
+    .filter(r => r[1] === world && String(r[4]).trim())
+    .map(r => ({ code: String(r[0]), role: r[2], time: r[3], text: String(r[4]) }));
+  return json_({ ok: true, posts, drafts });
 }
 
 function doPost(e) {
