@@ -18,9 +18,13 @@
 6. 나온 **웹 앱 URL**(`https://script.google.com/macros/s/.../exec`)을 복사해 Claude에게 전달한다.
    Claude가 `index.html`의 `BOARD_URL`에 넣어 다시 올린다.
 
-글은 시트의 `posts` 탭에 쌓인다. 보드에서 숨길 글은 `hidden` 칸을 `TRUE`로 바꾼다.
+의견 보드 글은 `posts` 탭에, 사전 과업 초안은 `drafts` 탭에 쌓인다. 보드에서 숨길 글은 `hidden` 칸을 `TRUE`로 바꾼다.
 
 ## GitHub Pages 공개
 
 저장소 **Settings > Pages**에서 Source를 **Deploy from a branch**, Branch를 **main / (root)**로 저장한다.
 1~2분 뒤 `https://<계정>.github.io/<저장소>/`에서 열린다.
+
+## 스크립트를 고친 뒤 다시 배포하기
+
+Apps Script 편집기에서 코드를 바꿔 저장한 뒤 **배포 > 배포 관리 > 연필 아이콘 > 버전: 새 버전 > 배포**를 누른다. 웹 앱 URL은 그대로 유지된다.
